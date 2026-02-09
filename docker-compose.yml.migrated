@@ -1,0 +1,18 @@
+services:
+  memory-dashboard:
+    build: .
+    container_name: memory-dashboard
+    restart: unless-stopped
+    volumes:
+      - ./keys:/app/keys:ro
+    networks:
+      - traefik
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.memory-dashboard.rule=Host(`memory.lab.sellingtron.com`)"
+      - "traefik.http.routers.memory-dashboard.entrypoints=websecure"
+      - "traefik.http.routers.memory-dashboard.tls.certresolver=letsencrypt"
+
+networks:
+  traefik:
+    external: true
